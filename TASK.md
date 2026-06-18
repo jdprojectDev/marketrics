@@ -1,0 +1,1 @@
+pobieranie danych nie dziala nadal

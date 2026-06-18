@@ -1,0 +1,1 @@
+"""Marketrics application package."""
