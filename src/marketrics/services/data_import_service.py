@@ -40,10 +40,15 @@ def start_import(
 def failed_import(
     db: Session, data_import: DataImport, error: Exception
 ) -> None:
+    stack_frames = traceback.extract_tb(error.__traceback__)
+
     data_import.status = DataImportStatus.FAILED
     data_import.finished_at = datetime.datetime.now()
     data_import.error_message = str(error)[:255]
-    data_import.error_stack_trace = traceback.format_exc()
+    data_import.error_stack_trace = "\n".join(
+        f"{frame.filename}:{frame.lineno} in {frame.name}"
+        for frame in stack_frames
+    )
     db.add(data_import)
     db.commit()
 

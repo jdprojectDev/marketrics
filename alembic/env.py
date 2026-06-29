@@ -11,6 +11,11 @@ from marketrics.db.models.data_import import DataImport
 from marketrics.db.models.data_provider import DataProvider
 from marketrics.db.models.instrument import Instrument
 from marketrics.db.models.instrument_price import InstrumentPrice
+from marketrics.db.models.instrument_eps_estimate import InstrumentEpsEstimate
+from marketrics.db.models.instrument_eps_history import InstrumentEpsHistory
+from marketrics.db.models.instrument_sales_estimate import InstrumentSalesEstimate
+from marketrics.db.models.instrument_income_statement import InstrumentIncomeStatement
+from marketrics.db.models.dolt_import import DoltImport
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

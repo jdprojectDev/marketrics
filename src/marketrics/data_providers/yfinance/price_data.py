@@ -11,6 +11,7 @@ from marketrics.db.models.instrument import Instrument
 
 
 PRICE_PRECISION = Decimal("0.0001")
+REQUIRED_PRICE_COLUMNS = ("Open", "High", "Low", "Close", "Adj Close", "Volume")
 
 
 class YFinancePriceDataProvider(PriceDataProvider):
@@ -68,7 +69,7 @@ class YFinancePriceDataProvider(PriceDataProvider):
                 continue
 
             prices_by_instrument[instrument] = self._map_dataframe_to_dtos(
-                ticker_data.dropna(how="all")
+                ticker_data
             )
 
         return prices_by_instrument
@@ -76,8 +77,13 @@ class YFinancePriceDataProvider(PriceDataProvider):
     def _map_dataframe_to_dtos(
         self, price_data: pd.DataFrame
     ) -> list[PriceDataDTO]:
+        complete_price_data = price_data.dropna(
+            subset=list(REQUIRED_PRICE_COLUMNS)
+        )
+
         return [
-            self._map_row_to_dto(index, row) for index, row in price_data.iterrows()
+            self._map_row_to_dto(index, row)
+            for index, row in complete_price_data.iterrows()
         ]
 
     def _map_row_to_dto(
