@@ -26,6 +26,11 @@ Glownym celem jest nauka Pythona przez praktyke. Uzytkownik ma samodzielnie pisa
 - Potem konkretna podpowiedz albo maly przyklad.
 - Na koncu sugestia kolejnego kroku do wykonania przez uzytkownika.
 
+## Jezyk
+
+- Dokumentacja w katalogu `docs/` moze byc pisana po polsku.
+- Kod, nazwy modulow, klasy, funkcje, komentarze, komunikaty CLI i helpy komend pisz po angielsku.
+
 ## Python
 
 Preferuj proste, standardowe narzedzia:

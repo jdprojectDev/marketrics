@@ -15,7 +15,13 @@ from marketrics.db.models.instrument_eps_estimate import InstrumentEpsEstimate
 from marketrics.db.models.instrument_eps_history import InstrumentEpsHistory
 from marketrics.db.models.instrument_sales_estimate import InstrumentSalesEstimate
 from marketrics.db.models.instrument_income_statement import InstrumentIncomeStatement
+from marketrics.db.models.instrument_balance_sheet_assets import InstrumentBalanceSheetAssets
+from marketrics.db.models.instrument_balance_sheet_equity import InstrumentBalanceSheetEquity
+from marketrics.db.models.instrument_balance_sheet_liabilities import InstrumentBalanceSheetLiabilities
+from marketrics.db.models.instrument_cash_flow_statement import InstrumentCashFlowStatement
 from marketrics.db.models.dolt_import import DoltImport
+from marketrics.db.models.indicator import Indicator
+from marketrics.db.models.indicator_result import IndicatorResult
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

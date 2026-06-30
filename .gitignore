@@ -16,6 +16,7 @@ htmlcov/
 
 # Local data
 var/dolt/
+.doltcfg/
 
 # IDE and operating system
 .idea/

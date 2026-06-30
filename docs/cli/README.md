@@ -172,6 +172,24 @@ Krótsza wersja opcji:
 PYTHONPATH=src .venv/bin/python -m marketrics.cli.dolt_import backfill --repository earnings -t AAPL
 ```
 
+## Liczenie wskaźników
+
+Komenda `indicator_calculate` liczy wskaźniki dla jednego instrumentu i zapisuje
+wyniki do tabeli `indicator_result`.
+
+```bash
+PYTHONPATH=src .venv/bin/python -m marketrics.cli.indicator_calculate --ticker AAPL --date 2026-06-29
+```
+
+Krótsza wersja opcji:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m marketrics.cli.indicator_calculate -t AAPL --date 2026-06-29
+```
+
+Data musi mieć format `YYYY-MM-DD`. Serwis wybiera najnowsze dostępne dane
+z datą nie większą niż podana data.
+
 ## Sprawdzanie pomocy
 
 Każda komenda oparta na `click` obsługuje `--help`.
@@ -185,6 +203,7 @@ PYTHONPATH=src .venv/bin/python -m marketrics.cli.dolt_repo serve --help
 PYTHONPATH=src .venv/bin/python -m marketrics.cli.dolt_import --help
 PYTHONPATH=src .venv/bin/python -m marketrics.cli.dolt_import sync --help
 PYTHONPATH=src .venv/bin/python -m marketrics.cli.dolt_import backfill --help
+PYTHONPATH=src .venv/bin/python -m marketrics.cli.indicator_calculate --help
 ```
 
 ## Najczęstsze problemy
